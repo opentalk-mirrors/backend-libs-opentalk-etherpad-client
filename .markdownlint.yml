@@ -1,17 +1,23 @@
 # SPDX-FileCopyrightText: OpenTalk GmbH <mail@opentalk.eu>
+#
 # SPDX-License-Identifier: EUPL-1.2
 
 # Enable all rules by default
-all
+---
+default: true
 
 # All unordered lists must use '-' consistently at all levels
-rule 'MD004', :style => :dash
-rule 'MD007', :indent => 4
+MD004:
+  style: dash
 
-rule 'MD029', :style => :ordered
+MD007:
+  indent: 4
+
+MD029:
+  style: ordered
 
 # Disable duplicate heading check
-exclude_rule 'MD024'
+MD024: false
 
 # Disable line length limit because markdown tables can't have linebreaks in them
-exclude_rule 'MD013'
+MD013: false
